@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reflective Presentation — Peer Review Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#202B58;
+    --sky:#009CDE;
+    --teal:#00AB8E;
+    --yellow:#FFD100;
+    --coral:#F87C56;
+    --paper:#F8F8F6;
+    --ink:#1c2340;
+    --line:#d8d9e2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins','Noto Sans SC',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:16px;
+    padding-bottom:80px;
+  }
+  body.zh{font-family:'Noto Sans SC','Poppins','PingFang SC','Microsoft YaHei',sans-serif;}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px;}
+
+  /* Header */
+  header{
+    background:var(--blue);
+    color:#fff;
+    padding:36px 0 30px;
+    border-bottom:6px solid var(--yellow);
+  }
+  .header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:600;color:var(--yellow);margin-bottom:10px;
+  }
+  header h1{
+    font-weight:800;font-size:clamp(24px,4.5vw,34px);line-height:1.15;
+    text-transform:uppercase;letter-spacing:.02em;
+  }
+  body.zh header h1{letter-spacing:.06em;}
+  header p{margin-top:12px;max-width:56ch;font-size:15px;color:#e6e8f2;}
+  .langbtn{
+    flex-shrink:0;
+    font:inherit;font-weight:700;font-size:14px;
+    padding:9px 16px;border-radius:8px;cursor:pointer;
+    background:var(--yellow);color:var(--blue);border:none;
+    white-space:nowrap;
+  }
+  .langbtn:hover{filter:brightness(1.05);}
+  .langbtn:focus-visible{outline:3px solid #fff;outline-offset:2px;}
+
+  /* Progress bar */
+  .progressbar{
+    position:sticky;top:0;z-index:50;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:10px 0;
+  }
+  .progressbar .wrap{display:flex;align-items:center;gap:14px;}
+  .track{flex:1;height:10px;background:#e9eaef;border-radius:99px;overflow:hidden;}
+  .fill{height:100%;width:0%;background:var(--teal);border-radius:99px;transition:width .3s ease;}
+  #progressText{font-size:13px;font-weight:600;color:var(--blue);white-space:nowrap;}
+
+  /* Name row */
+  .names{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 6px;
+  }
+  .names label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);display:block;margin-bottom:5px;}
+  .names input{
+    width:100%;padding:11px 13px;font:inherit;font-size:15px;
+    border:2px solid var(--line);border-radius:8px;background:#fff;
+  }
+  .names input:focus{outline:none;border-color:var(--sky);}
+  @media (max-width:540px){.names{grid-template-columns:1fr;}}
+
+  /* How to use */
+  .howto{
+    background:#fff;border:2px solid var(--blue);border-radius:12px;
+    padding:18px 20px;margin:20px 0 30px;
+  }
+  .howto h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:8px;}
+  .howto ol{padding-left:22px;font-size:14.5px;}
+  .howto li{margin-bottom:5px;}
+  .howto li::marker{font-weight:700;color:var(--sky);}
+
+  /* Section brick titles */
+  section{margin-bottom:34px;}
+  .brick{
+    display:inline-block;
+    border:3px solid var(--blue);
+    color:var(--blue);
+    font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+    font-size:15px;padding:7px 14px;margin-bottom:6px;background:#fff;
+  }
+  .section-why{font-size:13.5px;color:#555d7a;margin-bottom:14px;max-width:60ch;}
+  .section-why strong{color:var(--blue);}
+
+  /* Check items */
+  .item{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;margin-bottom:10px;
+    display:flex;gap:16px;align-items:flex-start;justify-content:space-between;
+    transition:border-color .2s, background .2s;
+  }
+  .item.yes{border-color:var(--teal);background:#f2fbf8;}
+  .item.notyet{border-color:var(--coral);background:#fff7f4;}
+  .item-text{flex:1;font-size:15px;}
+  .item-text .hint{display:block;font-size:13px;color:#6a7190;margin-top:3px;}
+  .btns{display:flex;gap:8px;flex-shrink:0;}
+  .btns button{
+    font:inherit;font-weight:600;font-size:13.5px;
+    padding:9px 14px;border-radius:8px;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:#555d7a;
+    transition:all .15s;min-width:74px;
+  }
+  .btns button:hover{border-color:var(--blue);color:var(--blue);}
+  .btns .b-yes[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .btns .b-no[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff;}
+  .btns button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;}
+  @media (max-width:540px){
+    .item{flex-direction:column;}
+    .btns{width:100%;}
+    .btns button{flex:1;}
+  }
+
+  /* Timer */
+  .timerbox{
+    background:var(--blue);border-radius:14px;color:#fff;
+    padding:24px;text-align:center;margin-bottom:12px;
+  }
+  .timerbox .label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:#aeb6d8;margin-bottom:6px;}
+  #timerDisplay{
+    font-size:56px;font-weight:800;letter-spacing:.03em;line-height:1;
+    font-variant-numeric:tabular-nums;
+    transition:color .3s;
+  }
+  #timerDisplay.ok{color:var(--teal);}
+  #timerDisplay.warn{color:var(--yellow);}
+  #timerDisplay.over{color:var(--coral);}
+  .timer-zones{font-size:12.5px;color:#c6cce6;margin-top:10px;}
+  .timer-controls{margin-top:16px;display:flex;gap:10px;justify-content:center;}
+  .timer-controls button{
+    font:inherit;font-weight:600;font-size:14px;padding:10px 22px;
+    border-radius:8px;border:none;cursor:pointer;
+  }
+  #timerStart{background:var(--sky);color:#fff;}
+  #timerStart:hover{filter:brightness(1.08);}
+  #timerReset{background:transparent;color:#c6cce6;border:2px solid #3a4574;}
+  #timerReset:hover{color:#fff;border-color:#fff;}
+  .timer-controls button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;}
+
+  /* Feedback summary */
+  .stars{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;}
+  .stars .fgroup{margin-bottom:16px;}
+  .stars .fgroup:last-child{margin-bottom:0;}
+  .stars label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--blue);margin-bottom:6px;}
+  .badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:14px;flex-shrink:0;}
+  .badge.star{background:var(--yellow);}
+  .badge.wish{background:var(--coral);color:#fff;}
+  .stars textarea{
+    width:100%;min-height:64px;padding:11px 13px;font:inherit;font-size:14.5px;
+    border:2px solid var(--line);border-radius:8px;resize:vertical;background:var(--paper);
+  }
+  .stars textarea:focus{outline:none;border-color:var(--sky);background:#fff;}
+
+  /* Footer actions */
+  .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;}
+  .actions button{
+    font:inherit;font-weight:600;font-size:14.5px;padding:12px 24px;
+    border-radius:8px;cursor:pointer;border:none;
+  }
+  #printBtn{background:var(--blue);color:#fff;}
+  #printBtn:hover{filter:brightness(1.15);}
+  #resetBtn{background:transparent;border:2px solid var(--line);color:#555d7a;}
+  #resetBtn:hover{border-color:var(--coral);color:var(--coral);}
+
+  .smallnote{font-size:12.5px;color:#6a7190;margin-top:14px;}
+
+  /* Print */
+  @media print{
+    body{background:#fff;padding-bottom:0;}
+    .progressbar,.timer-controls,.actions,.howto,.langbtn{display:none;}
+    header{border-bottom:4px solid var(--blue);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .item{break-inside:avoid;}
+    .btns button{display:none;}
+    .btns button[aria-pressed="true"]{display:inline-block;border:none;background:none;color:var(--ink);font-weight:700;padding:0;}
+    .timerbox{color:var(--blue);background:#fff;border:2px solid var(--blue);}
+    .timerbox .label,.timer-zones{color:var(--blue);}
+    textarea,input{border:1px solid #999 !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="header-top">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">6-week Pre-sessional English &middot; English Language Centre</div>
+        <h1 data-i18n="title">Reflective Presentation<br>Peer Review Checklist</h1>
+      </div>
+      <button class="langbtn" id="langBtn" aria-label="切换到中文 / Switch language">中文</button>
+    </div>
+    <p data-i18n="intro">Watch your partner's full presentation, then work through this checklist together. Be honest and be kind — your feedback this week is their higher score next week.</p>
+  </div>
+</header>
+
+<div class="progressbar">
+  <div class="wrap">
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+    <span id="progressText">0 / 20 checked</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <div class="names">
+    <div>
+      <label for="presenterName" data-i18n="lblPresenter">Presenter</label>
+      <input type="text" id="presenterName" data-i18n-ph="phPresenter" placeholder="Who is presenting?">
+    </div>
+    <div>
+      <label for="reviewerName" data-i18n="lblReviewer">Reviewer</label>
+      <input type="text" id="reviewerName" data-i18n-ph="phReviewer" placeholder="Who is reviewing?">
+    </div>
+  </div>
+
+  <div class="howto">
+    <h2 data-i18n="howtoH">How to use this checklist</h2>
+    <ol>
+      <li data-i18n="howto1">Start the timer when your partner begins presenting.</li>
+      <li data-i18n="howto2">Listen to the whole presentation — don't interrupt.</li>
+      <li data-i18n="howto3">Ask your partner <strong>two questions</strong>, like the real Q&amp;A.</li>
+      <li data-i18n="howto4">Go through each point together and choose <strong>Yes</strong> or <strong>Not yet</strong>.</li>
+      <li data-i18n="howto5">Complete the feedback summary at the bottom, then <strong>swap roles</strong>.</li>
+    </ol>
+  </div>
+
+  <!-- TIMER -->
+  <section>
+    <div class="brick" data-i18n="brickTiming">Timing</div>
+    <p class="section-why" data-i18n="whyTiming">Target: <strong>5–6 minutes</strong>. At 7 minutes the examiner will stop you — and your delivery score is capped.</p>
+    <div class="timerbox">
+      <div class="label" data-i18n="timerLabel">Presentation timer</div>
+      <div id="timerDisplay" class="ok">00:00</div>
+      <div class="timer-zones" data-i18n="timerZones">Green = on target &nbsp;·&nbsp; Yellow = 6:00+ finish now &nbsp;·&nbsp; Red = 7:00+ you would be stopped</div>
+      <div class="timer-controls">
+        <button id="timerStart">Start</button>
+        <button id="timerReset" data-i18n="timerReset">Reset</button>
+      </div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cTiming">The presentation finished between 5 and 6 minutes
+        <span class="hint">Write the final time here: use the timer above.</span>
+      </div>
+      <div class="btns">
+        <button class="b-yes" aria-pressed="false">✓ Yes</button>
+        <button class="b-no" aria-pressed="false">✗ Not yet</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- A. OPENING -->
+  <section>
+    <div class="brick" data-i18n="brickA">A · Opening &amp; Title</div>
+    <p class="section-why" data-i18n="whyA">The audience must understand <strong>what the research project is about</strong> before anything else.</p>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cA1">The first slide shows the presenter's full name, student ID and the title of their RP</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cA2">The presenter clearly explained the title and what they were studying in their RP
+        <span class="hint">Could someone from a different subject understand the topic?</span>
+      </div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+  </section>
+
+  <!-- B. KEY FINDING -->
+  <section>
+    <div class="brick" data-i18n="brickB">B · Key Finding</div>
+    <p class="section-why" data-i18n="whyB"><strong>ILO1 — worth 20%.</strong> One key finding, explained in an accessible way, with its relevance to the RP made clear.</p>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cB1">The presenter explained ONE clear key finding — something they did not know before the RP</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cB2">They explained how the key finding is relevant to their research project</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cB3">The finding was easy for the audience to understand (accessible, not too technical)</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cB4">The data / images / text on the slides supported what was said — tidy, relevant, no clutter</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+  </section>
+
+  <!-- C. CITATIONS -->
+  <section>
+    <div class="brick" data-i18n="brickC">C · Citations &amp; References</div>
+    <p class="section-why" data-i18n="whyC"><strong>Warning:</strong> no citations = score capped at 47. Only spoken OR only written = capped at 57. You need <strong>both</strong>.</p>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cC1">The presenter cited sources OUT LOUD
+        <span class="hint">e.g. "According to Chen (2023)…"</span>
+      </div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cC2">Citations appear ON THE SLIDES</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cC3">There is a full reference slide at the end, in Harvard style</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+  </section>
+
+  <!-- D. REFLECTION -->
+  <section>
+    <div class="brick" data-i18n="brickD">D · Reflection</div>
+    <p class="section-why" data-i18n="whyD"><strong>ILO2 — worth 20%.</strong> ONE skill only, with a clear structure. Personal and specific beats general every time.</p>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cD1">The reflection is about ONE topic / skill only
+        <span class="hint">Not two. Not three. One.</span>
+      </div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cD2">The reflection is clearly separate from the key finding — two different sections</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cD3"><strong>What?</strong> — They described the skill and what happened during the RP</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cD4"><strong>So what?</strong> — They explained why it matters to them personally, with real examples and feelings</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cD5"><strong>Now what?</strong> — They explained how the skill will help their future studies and/or career</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+  </section>
+
+  <!-- E. DELIVERY -->
+  <section>
+    <div class="brick" data-i18n="brickE">E · Delivery</div>
+    <p class="section-why" data-i18n="whyE"><strong>ILO3 — worth 30%.</strong> Reading a script caps your score below the pass mark. Natural delivery from short notes wins.</p>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cE1">Signposting language was used to move between sections
+        <span class="hint">e.g. "Now I'd like to move on to…", "This brings me to…"</span>
+      </div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cE2">The presenter did NOT read from a script or from the slides</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cE3">Their notes are short keywords / prompts only — not full sentences</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cE4">They looked at the camera / audience and spoke at a natural pace</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+  </section>
+
+  <!-- F. Q&A -->
+  <section>
+    <div class="brick" data-i18n="brickF">F · Q&amp;A</div>
+    <p class="section-why" data-i18n="whyF"><strong>ILO4 — worth 30%.</strong> Ask your partner two unrehearsed questions about their finding and their skill — just like the examiners will.</p>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cF1">The presenter answered the reviewer's two questions with relevant, detailed answers</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+    <div class="item" data-check>
+      <div class="item-text" data-i18n="cF2">The presenter can predict 2–3 questions the examiners might ask — and has an idea how to answer them</div>
+      <div class="btns"><button class="b-yes" aria-pressed="false">✓ Yes</button><button class="b-no" aria-pressed="false">✗ Not yet</button></div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section>
+    <div class="brick" data-i18n="brickFb">Feedback Summary</div>
+    <p class="section-why" data-i18n="whyFb">Finish by telling your partner two things they did well and one thing to improve before the assessment.</p>
+    <div class="stars">
+      <div class="fgroup">
+        <label><span class="badge star">★</span> <span data-i18n="star1">Star 1 — something your partner did well</span></label>
+        <textarea data-i18n-ph="phStar1" placeholder="e.g. Your key finding was really clear and easy to follow…"></textarea>
+      </div>
+      <div class="fgroup">
+        <label><span class="badge star">★</span> <span data-i18n="star2">Star 2 — something else they did well</span></label>
+        <textarea data-i18n-ph="phStar2" placeholder="e.g. Great signposting between sections…"></textarea>
+      </div>
+      <div class="fgroup">
+        <label><span class="badge wish">→</span> <span data-i18n="wish">Wish — the ONE most important thing to fix this weekend</span></label>
+        <textarea data-i18n-ph="phWish" placeholder="e.g. Add verbal citations when you mention your sources…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="printBtn" data-i18n="printBtn">Print / save as PDF</button>
+    <button id="resetBtn" data-i18n="resetBtn">Reset for next presenter</button>
+  </div>
+  <p class="smallnote" data-i18n="smallnote">Tip: print or save this page before you reset it, so your partner keeps a copy of their feedback.</p>
+
+</main>
+
+<script>
+(function(){
+  // ----- i18n -----
+  var ZH = {
+    eyebrow: '六周学前英语课程 &middot; 英语语言中心',
+    title: '反思性演讲<br>同伴互评清单',
+    intro: '完整观看同伴的演讲，然后一起完成这份清单。要诚实，也要友善——你这周的反馈，就是他们下周的高分。',
+    lblPresenter: '演讲者 Presenter',
+    lblReviewer: '评审者 Reviewer',
+    phPresenter: '谁来演讲？',
+    phReviewer: '谁来评审？',
+    howtoH: '使用方法',
+    howto1: '同伴开始演讲时，启动计时器。',
+    howto2: '听完整个演讲——不要打断。',
+    howto3: '像真正的问答环节一样，向同伴提出<strong>两个问题</strong>。',
+    howto4: '一起逐项检查，选择<strong>是</strong>或<strong>还没有</strong>。',
+    howto5: '完成底部的反馈总结，然后<strong>交换角色</strong>。',
+    brickTiming: '计时 Timing',
+    whyTiming: '目标：<strong>5–6分钟</strong>。到7分钟时，考官会打断你——你的表达（Delivery）分数也会被封顶。',
+    timerLabel: '演讲计时器',
+    timerZones: '绿色 = 达标 &nbsp;·&nbsp; 黄色 = 已超过6:00，请立即收尾 &nbsp;·&nbsp; 红色 = 已超过7:00，考核中你会被打断',
+    timerReset: '重置',
+    cTiming: '演讲在5至6分钟内完成<span class="hint">用上方的计时器记录最终时间。</span>',
+    brickA: 'A · 开场与标题',
+    whyA: '观众必须首先了解<strong>你的研究项目（RP）是关于什么的</strong>。',
+    cA1: '第一页幻灯片显示了演讲者的全名、学号和研究项目标题',
+    cA2: '演讲者清楚地解释了标题以及研究项目研究的内容<span class="hint">其他专业的同学能听懂这个主题吗？</span>',
+    brickB: 'B · 关键发现 Key Finding',
+    whyB: '<strong>ILO1——占20%。</strong>一个关键发现，用通俗易懂的方式解释，并说清它与研究项目的关联。',
+    cB1: '演讲者解释了一个明确的关键发现——开始研究项目之前不知道的新知识',
+    cB2: '他们解释了这个关键发现与自己研究项目的关联',
+    cB3: '这个发现对观众来说容易理解（通俗易懂，不过于专业）',
+    cB4: '幻灯片上的数据／图片／文字支持了演讲内容——整洁、相关、不杂乱',
+    brickC: 'C · 引用与参考文献',
+    whyC: '<strong>警告：</strong>完全没有引用 = 分数封顶47。只有口头引用或只有幻灯片引用 = 封顶57。<strong>两种都需要</strong>。',
+    cC1: '演讲者<strong>口头</strong>引用了资料来源<span class="hint">例如 "According to Chen (2023)…"</span>',
+    cC2: '<strong>幻灯片上</strong>标注了引用',
+    cC3: '结尾有完整的参考文献页，采用哈佛（Harvard）格式',
+    brickD: 'D · 反思 Reflection',
+    whyD: '<strong>ILO2——占20%。</strong>只反思<strong>一项</strong>技能，结构清晰。具体、个人化的反思永远胜过泛泛而谈。',
+    cD1: '反思只围绕一个主题／技能<span class="hint">不是两个，不是三个，只有一个。</span>',
+    cD2: '反思与关键发现明确分开——是两个不同的部分',
+    cD3: '<strong>What? 是什么？</strong>——描述了这项技能，以及研究项目期间发生了什么',
+    cD4: '<strong>So what? 为什么重要？</strong>——解释了它对自己的个人意义，并给出真实的例子和感受',
+    cD5: '<strong>Now what? 接下来呢？</strong>——解释了这项技能将如何帮助未来的学习和／或职业发展',
+    brickE: 'E · 表达 Delivery',
+    whyE: '<strong>ILO3——占30%。</strong>照稿朗读会让分数封顶在及格线以下。用简短笔记自然表达才能得高分。',
+    cE1: '使用了路标语（signposting）在各部分之间过渡<span class="hint">例如 "Now I\u0027d like to move on to…", "This brings me to…"</span>',
+    cE2: '演讲者<strong>没有</strong>照稿朗读，也没有照读幻灯片',
+    cE3: '笔记只有简短的关键词／提示——不是完整的句子',
+    cE4: '他们注视摄像头／观众，语速自然',
+    brickF: 'F · 问答 Q&amp;A',
+    whyF: '<strong>ILO4——占30%。</strong>就同伴的发现和技能提出两个未经排练的问题——就像考官那样。',
+    cF1: '演讲者对评审者的两个问题给出了相关且详细的回答',
+    cF2: '演讲者能预测考官可能提出的2–3个问题——并且知道大致如何回答',
+    brickFb: '反馈总结',
+    whyFb: '最后，告诉同伴两件做得好的事，和一件考核前最需要改进的事。',
+    star1: '亮点1 —— 同伴做得好的一点',
+    star2: '亮点2 —— 另一点做得好的地方',
+    wish: '愿望 —— 这个周末最需要解决的一件事',
+    phStar1: '例如：你的关键发现非常清晰，很容易理解……',
+    phStar2: '例如：各部分之间的过渡语用得很好……',
+    phWish: '例如：提到资料来源时，加上口头引用……',
+    printBtn: '打印／保存为PDF',
+    resetBtn: '为下一位演讲者重置',
+    smallnote: '提示：重置前先打印或保存本页，这样同伴可以保留自己的反馈。'
+  };
+  var DYN = {
+    en: { yes:'✓ Yes', no:'✗ Not yet', start:'Start', pause:'Pause',
+          progress:function(d,t){return d+' / '+t+' checked';},
+          confirm:'Reset all checks, feedback and the timer for the next presenter?' },
+    zh: { yes:'✓ 是', no:'✗ 还没有', start:'开始', pause:'暂停',
+          progress:function(d,t){return '已检查 '+d+' / '+t+' 项';},
+          confirm:'重置所有检查项、反馈和计时器，为下一位演讲者做准备？' }
+  };
+  var lang = 'en';
+  var EN = {};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    EN[el.getAttribute('data-i18n')] = el.innerHTML;
+  });
+  var ENPH = {};
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+    ENPH[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder');
+  });
+
+  function setLang(l){
+    lang = l;
+    var dict = (l === 'zh') ? ZH : EN;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if(dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-ph');
+      var v = (l === 'zh') ? ZH[k] : ENPH[k];
+      if(v !== undefined) el.setAttribute('placeholder', v);
+    });
+    document.querySelectorAll('.b-yes').forEach(function(b){ b.textContent = DYN[l].yes; });
+    document.querySelectorAll('.b-no').forEach(function(b){ b.textContent = DYN[l].no; });
+    startBtn.textContent = running ? DYN[l].pause : DYN[l].start;
+    document.body.classList.toggle('zh', l === 'zh');
+    document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-Hans' : 'en');
+    document.getElementById('langBtn').textContent = (l === 'zh') ? 'English' : '中文';
+    updateProgress();
+  }
+
+  document.getElementById('langBtn').addEventListener('click', function(){
+    setLang(lang === 'en' ? 'zh' : 'en');
+  });
+
+  // ----- Check items -----
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item[data-check]'));
+  var fill = document.getElementById('progressFill');
+  var pText = document.getElementById('progressText');
+
+  function updateProgress(){
+    var done = items.filter(function(it){
+      return it.classList.contains('yes') || it.classList.contains('notyet');
+    }).length;
+    fill.style.width = (done / items.length * 100) + '%';
+    pText.textContent = DYN[lang].progress(done, items.length);
+    fill.style.background = (done === items.length) ? 'var(--teal)' : 'var(--sky)';
+  }
+
+  items.forEach(function(item){
+    var yes = item.querySelector('.b-yes');
+    var no = item.querySelector('.b-no');
+    yes.addEventListener('click', function(){
+      var on = yes.getAttribute('aria-pressed') === 'true';
+      yes.setAttribute('aria-pressed', on ? 'false' : 'true');
+      no.setAttribute('aria-pressed','false');
+      item.classList.toggle('yes', !on);
+      item.classList.remove('notyet');
+      updateProgress();
+    });
+    no.addEventListener('click', function(){
+      var on = no.getAttribute('aria-pressed') === 'true';
+      no.setAttribute('aria-pressed', on ? 'false' : 'true');
+      yes.setAttribute('aria-pressed','false');
+      item.classList.toggle('notyet', !on);
+      item.classList.remove('yes');
+      updateProgress();
+    });
+  });
+
+  // ----- Timer -----
+  var display = document.getElementById('timerDisplay');
+  var startBtn = document.getElementById('timerStart');
+  var resetBtn = document.getElementById('timerReset');
+  var elapsed = 0, running = false, lastTick = null, raf = null;
+
+  function fmt(s){
+    var m = Math.floor(s/60), sec = Math.floor(s%60);
+    return (m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+  }
+  function render(){
+    display.textContent = fmt(elapsed);
+    display.className = elapsed >= 420 ? 'over' : (elapsed >= 360 ? 'warn' : 'ok');
+  }
+  function tick(now){
+    if(!running) return;
+    if(lastTick !== null) elapsed += (now - lastTick)/1000;
+    lastTick = now;
+    render();
+    raf = requestAnimationFrame(tick);
+  }
+  startBtn.addEventListener('click', function(){
+    running = !running;
+    startBtn.textContent = running ? DYN[lang].pause : DYN[lang].start;
+    if(running){ lastTick = null; raf = requestAnimationFrame(tick); }
+    else if(raf){ cancelAnimationFrame(raf); }
+  });
+  resetBtn.addEventListener('click', function(){
+    running = false; elapsed = 0; lastTick = null;
+    startBtn.textContent = DYN[lang].start;
+    if(raf) cancelAnimationFrame(raf);
+    render();
+  });
+  render();
+  updateProgress();
+
+  // ----- Actions -----
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if(!confirm(DYN[lang].confirm)) return;
+    items.forEach(function(item){
+      item.classList.remove('yes','notyet');
+      item.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    });
+    document.querySelectorAll('textarea').forEach(function(t){ t.value=''; });
+    document.getElementById('presenterName').value='';
+    running = false; elapsed = 0; lastTick = null;
+    startBtn.textContent = DYN[lang].start;
+    if(raf) cancelAnimationFrame(raf);
+    render();
+    updateProgress();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
